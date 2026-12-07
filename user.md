@@ -152,11 +152,15 @@ npm run build
 
 ---
 
-## 8. Stopping & Resetting
+## 8. Stopping, Restarting & Resetting
 
 - **Stop containers (keep database data):**
   ```powershell
   docker compose -f infrastructure/docker/docker-compose.microservices.yml --env-file .env down
+  ```
+- **Start it again later without rebuilding:**
+  ```powershell
+  docker compose -f infrastructure/docker/docker-compose.microservices.yml --env-file .env up -d
   ```
 - **Stop containers and wipe database/Redis/Kafka volumes (clean reset):**
   ```powershell
