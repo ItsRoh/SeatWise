@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package seatwise.payment.v1;
+
+service PaymentService {
+  rpc CreatePaymentIntent(CreatePaymentIntentRequest) returns (CreatePaymentIntentResponse);
+  rpc QueryPaymentStatus(QueryPaymentStatusRequest) returns (QueryPaymentStatusResponse);
+  rpc InitiateRefund(InitiateRefundRequest) returns (InitiateRefundResponse);
+}
+
+message CreatePaymentIntentRequest {
+  string booking_id = 1;
+  string user_id = 2;
+  int64 amount_minor = 3;
+  string currency = 4;
+  string idempotency_key = 5;
+  string method = 6;
+}
+
+message CreatePaymentIntentResponse {
+  bool succeeded = 1;
+  string payment_id = 2;
+  string status = 3;
+  string provider_tx_id = 4;
+  string failure_reason = 5;
+}
+
+message QueryPaymentStatusRequest {
+  string payment_id = 1;
+}
+
+message QueryPaymentStatusResponse {
+  string payment_id = 1;
+  string status = 2;
+  string provider_tx_id = 3;
+}
+
+message InitiateRefundRequest {
+  string payment_id = 1;
+  string reason = 2;
+}
+
+message InitiateRefundResponse {
+  bool succeeded = 1;
+  string refund_id = 2;
+  string status = 3;
+}

@@ -1,0 +1,38 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# C++ / CMake / vcpkg
+build/
+cmake-build-*/
+out/
+vcpkg_installed/
+.cache/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+
+# Frontend (Node / Vite / TypeScript)
+apps/frontend/node_modules/
+apps/frontend/dist/
+apps/frontend/.vite/
+*.tsbuildinfo
+
+# Logs & Runtime
+logs/
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

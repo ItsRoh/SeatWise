@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SeatWise Versioned Domain Event Envelopes",
+  "version": "1.0",
+  "topics": {
+    "booking": "seatwise.booking.events",
+    "inventory": "seatwise.inventory.events",
+    "payment": "seatwise.payment.events",
+    "dlq": "seatwise.dlq"
+  },
+  "events": [
+    "BookingCreated",
+    "SeatsHeld",
+    "PaymentInitiated",
+    "PaymentSucceeded",
+    "PaymentFailed",
+    "BookingConfirmed",
+    "BookingCancelled",
+    "ReservationExpired",
+    "RefundCompleted"
+  ]
+}

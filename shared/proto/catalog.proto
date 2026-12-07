@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package seatwise.catalog.v1;
+
+service CatalogService {
+  rpc GetShowDetails(GetShowDetailsRequest) returns (GetShowDetailsResponse);
+}
+
+message GetShowDetailsRequest {
+  string show_id = 1;
+}
+
+message GetShowDetailsResponse {
+  bool found = 1;
+  string show_id = 2;
+  string event_id = 3;
+  string auditorium_id = 4;
+  int64 base_price_minor = 5;
+  string currency = 6;
+  string status = 7;
+}

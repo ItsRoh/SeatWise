@@ -1,0 +1,16 @@
+{
+  "name": "seatwise-backend",
+  "version-string": "0.1.0",
+  "description": "SeatWise Distributed Ticket Booking & Reservation System (C++20 / Drogon)",
+  "dependencies": [
+    {
+      "name": "drogon",
+      "features": ["postgres", "redis"]
+    },
+    "libpq",
+    "hiredis",
+    "librdkafka",
+    "nlohmann-json",
+    "gtest"
+  ]
+}

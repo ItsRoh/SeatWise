@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: "SeatWise Dashboards"
+    orgId: 1
+    folder: "SeatWise"
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.24)
+project(SeatWiseInventoryService VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+find_package(Drogon CONFIG REQUIRED)
+find_package(PostgreSQL REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
+find_package(hiredis CONFIG QUIET)
+if(NOT hiredis_FOUND)
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(HIREDIS REQUIRED IMPORTED_TARGET hiredis)
+endif()
+
+add_subdirectory(../../apps/backend/libs/domain domain_build)
+add_subdirectory(../../apps/backend/libs/auth auth_build)
+add_subdirectory(../../apps/backend/libs/infra_pg infra_pg_build)
+add_subdirectory(../../apps/backend/libs/infra_redis infra_redis_build)
+
+add_executable(seatwise_inventory_service src/main.cpp)
+target_include_directories(seatwise_inventory_service PRIVATE ../../apps/backend/src ../../apps/backend/libs/common/include)
+target_link_libraries(seatwise_inventory_service PRIVATE seatwise_infra_pg seatwise_infra_redis Drogon::Drogon nlohmann_json::nlohmann_json)
+target_compile_options(seatwise_inventory_service PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror)

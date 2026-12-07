@@ -1,0 +1,9 @@
+.git
+.env
+node_modules
+apps/frontend/node_modules
+apps/frontend/dist
+build
+cmake-build-*
+vcpkg_installed
+*.log
